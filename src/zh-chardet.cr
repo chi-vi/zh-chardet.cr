@@ -11,8 +11,8 @@ module ZhChardet
       return "UTF-16LE"
     end
 
-    # 2. Slice for initial checking (max 1000 bytes)
-    sample = input.size > 1000 ? input[0, 1000] : input
+    # 2. Slice for initial checking (max 1024 bytes)
+    sample = input.size > 1024 ? input[0, 1024] : input
 
     # 3. Escape Sequence / Distinctive checks
     # ISO-2022-CN: ESC $ ) A, ESC $ ) G, ESC $ * H, ...
@@ -136,10 +136,11 @@ module ZhChardet
 
   def self.read_file(input : String | Path) : String
     File.open(input) do |f|
-      size = f.size.to_i
-      bytes = Bytes.new(size)
-      f.read_fully(bytes)
-      read_string(bytes)
+      sample = f.read_string({f.size, 1024}.min).to_slice
+      f.rewind
+
+      f.set_encoding(chardet(sample), invalid: :skip)
+      f.gets_to_end
     end
   end
 

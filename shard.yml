@@ -2,8 +2,12 @@ name: zh-chardet
 version: 0.1.0
 
 authors:
-  - User <user@example.com>
+  - NPN <me@npn.am>
 
-crystal: '>= 1.0.0'
+targets:
+  zh-chardet:
+    main: src/zh-chardet.cr
+
+crystal: '>= 1.19.1'
 
 license: MIT

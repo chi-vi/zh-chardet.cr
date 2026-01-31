@@ -1,0 +1,9 @@
+name: zh-chardet
+version: 0.1.0
+
+authors:
+  - User <user@example.com>
+
+crystal: '>= 1.0.0'
+
+license: MIT
